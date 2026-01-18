@@ -1,0 +1,19 @@
+@'
+# .NET
+bin/
+obj/
+*.user
+*.suo
+
+# SQLite local db
+tools.db
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# OS
+.DS_Store
+Thumbs.db
+'@ | Set-Content -Encoding UTF8 .\.gitignore

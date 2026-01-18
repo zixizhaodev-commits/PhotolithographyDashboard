@@ -1,0 +1,28 @@
+/* ===== Status Badges ===== */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.2px;
+  border: 1px solid transparent;
+}
+
+.badge-running {
+  background: #e7f7ed;
+  color: #176b2c;
+  border-color: #bfe9cd;
+}
+
+.badge-down {
+  background: #fdecec;
+  color: #9b1c1c;
+  border-color: #f3b4b4;
+}
+
+.badge-maintenance {
+  background: #f2f2f2;
+  color: #3f3f3f;
+  border-color: #d8d8d8;
+}
