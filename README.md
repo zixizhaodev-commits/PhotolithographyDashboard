@@ -23,6 +23,18 @@ This project demonstrates **backend-driven metrics computation**, **operator-sty
 
 ---
 
+## 📸 Screenshots
+
+### Machine List
+![Machine List](docs/screenshots/ui-list.png)
+
+### Machine Detail
+![Machine Detail](docs/screenshots/ui-detail.png)
+
+### Swagger API
+![Swagger](docs/screenshots/swagger.png)
+
+
 ## 🧱 System Architecture
 
 ┌──────────────────────┐
