@@ -39,19 +39,14 @@ This project demonstrates **backend-driven metrics computation**, **operator-sty
 
 ```mermaid
 flowchart TD
-    UI[Angular UI<br/>localhost:4200]
-    API[ASP.NET Core API<br/>localhost:5236]
-    DB[(SQLite DB<br/>tools.db)]
+  UI[Angular UI<br/>localhost:4200]
+  API[ASP.NET Core API<br/>localhost:5236]
+  DB[(SQLite DB<br/>tools.db)]
 
-    UI -->|REST API| API
-    API -->|EF Core| DB
+  UI -->|REST API| API
+  API -->|EF Core| DB
+```
 
-    UI -->|Machine List / Detail / Add Log| UI
-    API -->|Machines / Logs / Metrics| API
-
-
-
----
 
 ## 🛠 Tech Stack
 
