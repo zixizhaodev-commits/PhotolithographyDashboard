@@ -37,35 +37,18 @@ This project demonstrates **backend-driven metrics computation**, **operator-sty
 
 ## 🧱 System Architecture
 
-┌──────────────────────┐
-│ Angular UI │
-│ http://localhost:4200
-│ │
-│ • Machine List │
-│ • Machine Detail │
-│ • Add Log │
-└──────────┬───────────┘
-│ REST API
-▼
-┌──────────────────────┐
-│ ASP.NET Core API │
-│ http://localhost:5236
-│ │
-│ • Machines API │
-│ • Logs API │
-│ • Metrics API │
-│ │
-│ 24h uptime logic │
-└──────────┬───────────┘
-│ EF Core
-▼
-┌──────────────────────┐
-│ SQLite DB │
-│ tools.db │
-│ │
-│ • Machines │
-│ • MachineLogs │
-└──────────────────────┘
+```mermaid
+flowchart TD
+    UI[Angular UI<br/>localhost:4200]
+    API[ASP.NET Core API<br/>localhost:5236]
+    DB[(SQLite DB<br/>tools.db)]
+
+    UI -->|REST API| API
+    API -->|EF Core| DB
+
+    UI -->|Machine List / Detail / Add Log| UI
+    API -->|Machines / Logs / Metrics| API
+
 
 
 ---
