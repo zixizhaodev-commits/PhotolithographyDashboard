@@ -31,11 +31,12 @@ This project demonstrates **backend-driven metrics computation**, **operator-sty
 ### Machine Detail
 ![Machine Detail](docs/screenshots/ui-detail.png)
 
-### Swagger API
 ![Swagger](docs/screenshots/swagger.png)
 
+---
 
 ## 🧱 System Architecture
+
 
 ```mermaid
 flowchart TD
@@ -73,58 +74,94 @@ cd ToolDashboard.Api
 dotnet restore
 dotnet ef database update
 dotnet run
-API: http://localhost:5236
+```
+**API:** http://localhost:5236  
+**Swagger UI:** http://localhost:5236/swagger
 
-Swagger UI: http://localhost:5236/swagger
+---
 
-2️⃣ Start Frontend
+### 2️⃣ Start Frontend
+
+```bash
 cd tool-dashboard-ui
 npm install
 ng serve
-UI: http://localhost:4200
+```
 
-🔌 API Examples
-Create Machine
+**UI:** http://localhost:4200
+
+
+
+
+## 🔌 API Examples
+
+### Create Machine
+
+```http
 POST /api/machines
 Content-Type: application/json
+```
 
+```json
 {
   "name": "PH-T01",
   "initialStatus": "RUNNING"
 }
-Add Status Log
+```
+
+---
+
+### Add Status Log
+
+```http
 POST /api/machines/{id}/logs
 Content-Type: application/json
+```
 
+```json
 {
   "status": "DOWN"
 }
-Get 24h Metrics
-GET /api/machines/{id}/metrics?hours=24
-Response:
+```
 
+---
+
+### Get 24h Metrics
+
+```http
+GET /api/machines/{id}/metrics?hours=24
+```
+
+**Response**
+
+```json
 {
   "uptimePercent": 95.83,
   "uptimeMinutes": 1380,
   "downtimeMinutes": 60
 }
-🧠 Design Notes
-Uptime is calculated server-side, not on the frontend
+```
 
-Time windows correctly handle:
+---
 
-Logs before window start
+## 🧠 Design Notes
 
-Gaps between logs
+- Uptime is calculated **server-side**, not on the frontend
+- Time window logic correctly handles:
+  - Logs before window start
+  - Gaps between logs
+- Machine status behaves like a **state machine**, similar to real manufacturing tools
+- Frontend focuses on **clarity and correctness**, not heavy UI frameworks
 
-Machine status behaves like a state machine, similar to real manufacturing tools
 
-Frontend focuses on clarity and correctness, not heavy UI frameworks
 
-👤 Author
-Zixi Zhao
-Computer Science Graduate
+## 👤 Author
+
+**Zixi Zhao**  
+Computer Science Graduate  
 Interested in Full-Stack Development and Manufacturing Systems
 
-📄 License
+
+## 📄 License
+
 MIT
